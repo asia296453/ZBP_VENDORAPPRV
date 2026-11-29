@@ -435,6 +435,15 @@
                 </table:Column> -->
 
                 <table:Column width="8rem">
+                    <Label wrapping="true"  text="Bank Id"/>
+                    <table:template>
+                        <Input value="{dataModel>BankId}" 
+                            editable="{Header>/BankDataEnable}" 
+                             maxLength="{dataModel>/BankDataProperty/BankId/maxLength}" />
+                    </table:template>
+                </table:Column>
+
+                <table:Column width="8rem">
                     <Label wrapping="true"  text="Bank Country/Region"/>
                     <table:template>
                         <Input value="{dataModel>BankCountry}" 
@@ -840,8 +849,7 @@
                                             <Input
                                                 value="{dataModel>Contact}"
                                                 visible="{= ${ui>/isChangeMode} === true || ${ui>/isDisplayMode} === true }"
-                                                editable="{Header>/ContactDetailsEnable}"
-                                                enabled="{Header>/ContactDetailsEnable}"
+                                                enabled="{= !${dataModel>Contact} &amp;&amp; ${Header>/ContactDetailsEnable} }"
                                                 showValueHelp="true"
                                                 valueHelpRequest=".onValueHelpRequest"
                                                 change=".onManualInputChange"

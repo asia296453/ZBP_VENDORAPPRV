@@ -261,7 +261,7 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
                         })
 
                         this.getOwnerComponent().getModel("dataModel").setProperty("/" + oMetadata[i].name + "Property", oFieldMetadata);
-
+                        this.getOwnerComponent().getModel("dataModelCpy").setProperty("/" + oMetadata[i].name + "Property", oFieldMetadata);
 
                         if (oJsonData.Indicator !== undefined && oJsonData.Indicator === "") {
                             oJsonData.Indicator = false;
@@ -594,7 +594,9 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
                                     stype = 'CR';
                                 }
                                 this.onReadOData("/VendorCreateSet(RequestNumber='" + sSelectedValue + "')", null).then((oresponse) => {
-                                    this.getDescription(oresponse);
+                                    this.getDescription(oresponse).then(() => {
+                                        this.getOwnerComponent().getModel("dataCpy").setProperty("/", JSON.parse(JSON.stringify(this.getView().getModel("dataModel").getData())));
+                                    });
                                     this.getOwnerComponent().getModel("LocalModel").setProperty("/RequestNumber", this.getView().getModel("dataModel").getData().VendorCreate.RequestNumber);
 
                                     this.getView().getModel("dataModel").getData().VendorCreate.Status = 'DRAFT';
@@ -670,9 +672,12 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
 
         getDescription: function (oresponse) {
             debugger;
+            return new Promise((resolve, reject) => {
             var aInitialFilters = [];
             var obank = [];
             var ocontactbank = [];
+
+            oresponse.TitleKey = "Company(0003)";
             if (oresponse.BankDetails.results.length > 0) {
                 oresponse.BankDetails.results.forEach(r => {
                     if (r.Indicator !== undefined && r.Indicator === "") {
@@ -816,6 +821,8 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
                     }
                 }
             })
+            resolve(this.getOwnerComponent().getModel("dataModel").getData());
+            })
         },
         onReadOData: function (sPath, oFiltersp, f4flag, oFiltersp1, sdec) {
             var sPath = sPath;
@@ -903,6 +910,37 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
         },
 
         onPostRequest: function (saction, svalidate, stype) {
+            //no changes detected validation begin
+            
+            var oCurrentData = this.getView().getModel("dataModel").getData();
+            var oCopyData = this.getView().getModel("dataCpy").getData();
+            var bflag = true;
+            debugger;
+            // if (svalidate !== "V" && JSON.stringify(oCurrentData) ===
+            //     JSON.stringify(this.getView().getModel("dataCpy").getData())) {
+            //     bflag = false;
+            //     sap.m.MessageBox.warning("No data changed. No save required.");
+            //     return;
+            // } 
+
+            if (svalidate !== "V") {
+                if ((JSON.stringify(oCurrentData.VendorCreate) === JSON.stringify(oCopyData.VendorCreate))  &&
+                    (JSON.stringify(oCurrentData.TaxNumbersData) === JSON.stringify(oCopyData.TaxNumbersData)) &&
+                    (JSON.stringify(oCurrentData.BankData) === JSON.stringify(oCopyData.BankData)) &&
+                    (JSON.stringify(oCurrentData.Certificates) === JSON.stringify(oCopyData.Certificates)) &&
+                    (JSON.stringify(oCurrentData.CompanyCodeData) === JSON.stringify(oCopyData.CompanyCodeData)) &&
+                    (JSON.stringify(oCurrentData.PurchaseOrgData) === JSON.stringify(oCopyData.PurchaseOrgData)) &&
+                    (JSON.stringify(oCurrentData.ContactPerson) === JSON.stringify(oCopyData.ContactPerson))
+                ) {
+                    bflag = false;
+                    sap.m.MessageBox.warning("No data changed. No save required.");
+                    return;
+                }
+            } 
+
+            if(bflag) {
+
+            //no changes detected validation end
             var oLocalModel = this.getView().getModel("dataModel");
             var sreno = oLocalModel.getData().VendorCreate.RequestNumber;
             var oRawData = JSON.parse(JSON.stringify(oLocalModel.getData()));
@@ -936,7 +974,7 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
             //begin bank data from contacts
 
             oPayload.BankDetails.forEach((r, idbx) => {
-                r.BankId = idbx.toString();
+               // r.BankId = idbx.toString();
                 if (r.Indicator === false) {
                     r.Indicator = "";
                 } else if (r.Indicator === true) {
@@ -1126,13 +1164,13 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
                             var oViewModel = this.getView().getModel("ui");
                             oViewModel.setProperty("/isEditable", true);
                             oViewModel.setProperty("/isValidated", true);
-                            this.getView().getModel("ui").setProperty("/isSubmit", false);
+                            oViewModel.setProperty("/isSubmit", false);
                         } else {
                             MessageBox.success("Validation successfull");
                             var oViewModel = this.getView().getModel("ui");
                             oViewModel.setProperty("/isEditable", true);
                             oViewModel.setProperty("/isValidated", true);
-                            this.getView().getModel("ui").setProperty("/isSubmit", true);
+                            oViewModel.setProperty("/isSubmit", true);
                         }
                     }
                     if (oData.RequestNumber !== '' && this.saction !== 'V') {
@@ -1176,6 +1214,7 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
                     }
                 }.bind(this)
             });
+            }
         },
 
         onRequestNumberF4: function (oEvent) {
@@ -1232,7 +1271,9 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
 
         _fetchRequestData: function (sReqId) {
             this.onReadOData("/VendorCreateSet(RequestNumber='" + sReqId + "')", null).then((oresponse) => {
-                this.getDescription(oresponse);
+                this.getDescription(oresponse).then(() => {
+                    this.getOwnerComponent().getModel("dataCpy").setProperty("/", JSON.parse(JSON.stringify(this.getView().getModel("dataModel").getData())));
+                });
                 this.getView().getModel("dataModel").getData().VendorCreate.Status = 'DRAFT';
                 this.getView().getModel("dataModel").refresh(true);
 

@@ -25,6 +25,7 @@ sap.ui.define([
             this.setModel(new sap.ui.model.json.JSONModel,"ui");
             this.setModel(new sap.ui.model.json.JSONModel,"dataModel");
             this.setModel(new sap.ui.model.json.JSONModel,"dataModelCpy");
+            this.setModel(new sap.ui.model.json.JSONModel,"dataCpy");
             this.setModel(new sap.ui.model.json.JSONModel,"ErrorModel");
             this.setModel(new sap.ui.model.json.JSONModel,"oF4Mapping");
             this.setModel(new sap.ui.model.json.JSONModel,"LocalModel");
