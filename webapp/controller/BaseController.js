@@ -673,155 +673,155 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
         getDescription: function (oresponse) {
             debugger;
             return new Promise((resolve, reject) => {
-            var aInitialFilters = [];
-            var obank = [];
-            var ocontactbank = [];
-
-            oresponse.TitleKey = "Company(0003)";
-            if (oresponse.BankDetails.results.length > 0) {
-                oresponse.BankDetails.results.forEach(r => {
-                    if (r.Indicator !== undefined && r.Indicator === "") {
-                        r.Indicator = false;
-                    }
-                    if (r.Type === "C") {
-                        ocontactbank.push(r);
-                    } else {
-                        obank.push(r);
-                    }
-                })
-            }
-            else {
-                oresponse.BankDetails.results = this.getModel("dataModelCpy").getData().BankData;
-            }
-
-            if (oresponse.PurchaseOrg.results.length > 0) {
-                if (oresponse.PurchaseOrg.results[0].Indicator !== undefined && oresponse.PurchaseOrg.results[0].Indicator === "X") {
-                    oresponse.PurchaseOrg.results[0].Indicator = true;
-                } else {
-                    oresponse.PurchaseOrg.results[0].Indicator = false;
-                }
-            } else {
-                var oprg = [];
-                oprg.push(this.getModel("dataModelCpy").getData().PurchaseOrgData);
-                oresponse.PurchaseOrg.results = oprg;//this.getModel("dataModelCpy").getData().PurchaseOrgData;
-            }
-
-            if (oresponse.Certicates.results.length > 0) {
-                oresponse.Certicates.results.forEach(r => {
-                    if (r.MainCert !== undefined && r.MainCert === "X") {
-                        r.MainCert = true;
-                    } else {
-                        r.MainCert = false;
-                    }
-                })
-            } else {
-                oresponse.Certicates.results = this.getModel("dataModelCpy").getData().Certificates;
-            }
-
-            if (oresponse.CompanyCode.results.length > 0) {
-                // oresponse.CompanyCode.results[0].ReconAccout = this.removeLeadingZero(oresponse.CompanyCode.results[0].ReconAccout);
-                if (oresponse.CompanyCode.results[0].ClrgWithVend !== undefined && oresponse.CompanyCode.results[0].ClrgWithVend === "X") {
-                    oresponse.CompanyCode.results[0].ClrgWithVend = true;
-                } else {
-                    oresponse.CompanyCode.results[0].ClrgWithVend = false;
-                }
-
-                if (oresponse.CompanyCode.results[0].ChkDoubleInv !== undefined && oresponse.CompanyCode.results[0].ChkDoubleInv === "X") {
-                    oresponse.CompanyCode.results[0].ChkDoubleInv = true;
-                } else {
-                    oresponse.CompanyCode.results[0].ChkDoubleInv = false;
-                }
-            }
-            else {
-                var orr = [];
-                orr.push(this.getModel("dataModelCpy").getData().CompanyCodeData);
-                oresponse.CompanyCode.results = orr;
-            }
-
-            if (oresponse.IdentficationNumbers.results.length === 0) {
-                oresponse.IdentficationNumbers.results = this.getModel("dataModelCpy").getData().IdentifiNumbers;
-            }
-            if (oresponse.TaxNumbers.results.length === 0) {
-                oresponse.TaxNumbers.results = this.getModel("dataModelCpy").getData().TaxNumbersData;
-            }
-
-            if (oresponse.ContactDetails.results.length > 0) {
-
-            } else {
-                oresponse.ContactDetails.results = this.getModel("dataModelCpy").getData().ContactPerson;
-            }
-            this.getOwnerComponent().getModel("dataModel").setProperty("/VendorCreate", oresponse);
-            this.getOwnerComponent().getModel("dataModel").setProperty("/CompanyCodeData", oresponse.CompanyCode.results[0]);
-            this.getOwnerComponent().getModel("dataModel").setProperty("/BankData", obank);
-            this.getOwnerComponent().getModel("dataModel").setProperty("/ContactBankData", ocontactbank);
-            this.getOwnerComponent().getModel("dataModel").setProperty("/PurchaseOrgData", oresponse.PurchaseOrg.results[0]);
-            this.getOwnerComponent().getModel("dataModel").setProperty("/IdentifiNumbers", oresponse.IdentficationNumbers.results);
-            this.getOwnerComponent().getModel("dataModel").setProperty("/TaxNumbersData", oresponse.TaxNumbers.results);
-            this.getOwnerComponent().getModel("dataModel").setProperty("/Certificates", oresponse.Certicates.results);
-            this.getOwnerComponent().getModel("dataModel").setProperty("/ContactPerson", oresponse.ContactDetails.results);
-            this.getOwnerComponent().getModel("dataModel").refresh(true);
-
-            var aF4Fields = Object.keys(this.oF4Mapping);
-            aF4Fields.forEach(sField => {
                 var aInitialFilters = [];
-                var ofields = this.oF4Mapping[sField];
-                var skey = sField;
-                var skeyDesc = ofields.fielddesc;
-                var svalue = "";
-                var smodel = "VendorCreate";
+                var obank = [];
+                var ocontactbank = [];
 
-                // if (sField === "Partner") {
-                //     debugger;
-                // }
-
-
-                if (sField === 'Country1' || sField === 'Region1') {
-                    sField = sField.split("1")[0];
-                    skey = sField;
+                oresponse.TitleKey = "Company(0003)";
+                if (oresponse.BankDetails.results.length > 0) {
+                    oresponse.BankDetails.results.forEach(r => {
+                        if (r.Indicator !== undefined && r.Indicator === "") {
+                            r.Indicator = false;
+                        }
+                        if (r.Type === "C") {
+                            ocontactbank.push(r);
+                        } else {
+                            obank.push(r);
+                        }
+                    })
                 }
-                if (sField === 'Country2' || sField === 'Region2') {
-                    sField = sField.split("2")[0];
-                    skey = sField;
+                else {
+                    oresponse.BankDetails.results = this.getModel("dataModelCpy").getData().BankData;
                 }
 
-                if (skeyDesc !== "") {
-                    if (ofields.model !== undefined) {
-                        smodel = ofields.model;
+                if (oresponse.PurchaseOrg.results.length > 0) {
+                    if (oresponse.PurchaseOrg.results[0].Indicator !== undefined && oresponse.PurchaseOrg.results[0].Indicator === "X") {
+                        oresponse.PurchaseOrg.results[0].Indicator = true;
+                    } else {
+                        oresponse.PurchaseOrg.results[0].Indicator = false;
+                    }
+                } else {
+                    var oprg = [];
+                    oprg.push(this.getModel("dataModelCpy").getData().PurchaseOrgData);
+                    oresponse.PurchaseOrg.results = oprg;//this.getModel("dataModelCpy").getData().PurchaseOrgData;
+                }
+
+                if (oresponse.Certicates.results.length > 0) {
+                    oresponse.Certicates.results.forEach(r => {
+                        if (r.MainCert !== undefined && r.MainCert === "X") {
+                            r.MainCert = true;
+                        } else {
+                            r.MainCert = false;
+                        }
+                    })
+                } else {
+                    oresponse.Certicates.results = this.getModel("dataModelCpy").getData().Certificates;
+                }
+
+                if (oresponse.CompanyCode.results.length > 0) {
+                    // oresponse.CompanyCode.results[0].ReconAccout = this.removeLeadingZero(oresponse.CompanyCode.results[0].ReconAccout);
+                    if (oresponse.CompanyCode.results[0].ClrgWithVend !== undefined && oresponse.CompanyCode.results[0].ClrgWithVend === "X") {
+                        oresponse.CompanyCode.results[0].ClrgWithVend = true;
+                    } else {
+                        oresponse.CompanyCode.results[0].ClrgWithVend = false;
                     }
 
-                    // if (smodel === "ContactPerson") {
+                    if (oresponse.CompanyCode.results[0].ChkDoubleInv !== undefined && oresponse.CompanyCode.results[0].ChkDoubleInv === "X") {
+                        oresponse.CompanyCode.results[0].ChkDoubleInv = true;
+                    } else {
+                        oresponse.CompanyCode.results[0].ChkDoubleInv = false;
+                    }
+                }
+                else {
+                    var orr = [];
+                    orr.push(this.getModel("dataModelCpy").getData().CompanyCodeData);
+                    oresponse.CompanyCode.results = orr;
+                }
+
+                if (oresponse.IdentficationNumbers.results.length === 0) {
+                    oresponse.IdentficationNumbers.results = this.getModel("dataModelCpy").getData().IdentifiNumbers;
+                }
+                if (oresponse.TaxNumbers.results.length === 0) {
+                    oresponse.TaxNumbers.results = this.getModel("dataModelCpy").getData().TaxNumbersData;
+                }
+
+                if (oresponse.ContactDetails.results.length > 0) {
+
+                } else {
+                    oresponse.ContactDetails.results = this.getModel("dataModelCpy").getData().ContactPerson;
+                }
+                this.getOwnerComponent().getModel("dataModel").setProperty("/VendorCreate", oresponse);
+                this.getOwnerComponent().getModel("dataModel").setProperty("/CompanyCodeData", oresponse.CompanyCode.results[0]);
+                this.getOwnerComponent().getModel("dataModel").setProperty("/BankData", obank);
+                this.getOwnerComponent().getModel("dataModel").setProperty("/ContactBankData", ocontactbank);
+                this.getOwnerComponent().getModel("dataModel").setProperty("/PurchaseOrgData", oresponse.PurchaseOrg.results[0]);
+                this.getOwnerComponent().getModel("dataModel").setProperty("/IdentifiNumbers", oresponse.IdentficationNumbers.results);
+                this.getOwnerComponent().getModel("dataModel").setProperty("/TaxNumbersData", oresponse.TaxNumbers.results);
+                this.getOwnerComponent().getModel("dataModel").setProperty("/Certificates", oresponse.Certicates.results);
+                this.getOwnerComponent().getModel("dataModel").setProperty("/ContactPerson", oresponse.ContactDetails.results);
+                this.getOwnerComponent().getModel("dataModel").refresh(true);
+
+                var aF4Fields = Object.keys(this.oF4Mapping);
+                aF4Fields.forEach(sField => {
+                    var aInitialFilters = [];
+                    var ofields = this.oF4Mapping[sField];
+                    var skey = sField;
+                    var skeyDesc = ofields.fielddesc;
+                    var svalue = "";
+                    var smodel = "VendorCreate";
+
+                    // if (sField === "Partner") {
                     //     debugger;
                     // }
-                    if (smodel === "BankData" || smodel === "IdentifiNumbers" || smodel === "TaxNumbersData" || smodel === "Certificates" || smodel === "ContactPerson") {
-                        for (var idx = 0; idx < this.getOwnerComponent().getModel("dataModel").getData()[smodel].length; idx++) {
-                            if (this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skeyDesc] !== undefined) {
-                                if (this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skey] !== "" && this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skeyDesc] !== "") {
-                                    svalue = this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skeyDesc] + "(" + this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][sField] + ")";
-                                    this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skey] = svalue;
+
+
+                    if (sField === 'Country1' || sField === 'Region1') {
+                        sField = sField.split("1")[0];
+                        skey = sField;
+                    }
+                    if (sField === 'Country2' || sField === 'Region2') {
+                        sField = sField.split("2")[0];
+                        skey = sField;
+                    }
+
+                    if (skeyDesc !== "") {
+                        if (ofields.model !== undefined) {
+                            smodel = ofields.model;
+                        }
+
+                        // if (smodel === "ContactPerson") {
+                        //     debugger;
+                        // }
+                        if (smodel === "BankData" || smodel === "IdentifiNumbers" || smodel === "TaxNumbersData" || smodel === "Certificates" || smodel === "ContactPerson") {
+                            for (var idx = 0; idx < this.getOwnerComponent().getModel("dataModel").getData()[smodel].length; idx++) {
+                                if (this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skeyDesc] !== undefined) {
+                                    if (this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skey] !== "" && this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skeyDesc] !== "") {
+                                        svalue = this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skeyDesc] + "(" + this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][sField] + ")";
+                                        this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skey] = svalue;
+                                    }
+                                    else if (this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skey] === "" && this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skeyDesc] !== "") {
+                                        svalue = this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skeyDesc] + "( )";
+                                        this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skey] = svalue;
+                                    }
+                                    else if (this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skey] !== "" && this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skeyDesc] === "") {
+                                        svalue = this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skeyDesc] + "(" + this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][sField] + ")";
+                                        this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skey] = svalue;
+                                    }
                                 }
-                                else if (this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skey] === "" && this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skeyDesc] !== "") {
-                                    svalue = this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skeyDesc] + "( )";
-                                    this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skey] = svalue;
-                                }
-                                else if (this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skey] !== "" && this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skeyDesc] === "") {
-                                    svalue = this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skeyDesc] + "(" + this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][sField] + ")";
-                                    this.getOwnerComponent().getModel("dataModel").getData()[smodel][idx][skey] = svalue;
+                            }
+                        }
+                        else {
+                            if (this.getOwnerComponent().getModel("dataModel").getData()[smodel] !== undefined
+                                && this.getOwnerComponent().getModel("dataModel").getData()[smodel][skeyDesc] !== undefined) {
+                                if (this.getOwnerComponent().getModel("dataModel").getData()[smodel][skeyDesc] !== "") {
+                                    svalue = this.getOwnerComponent().getModel("dataModel").getData()[smodel][skeyDesc] + "(" + this.getOwnerComponent().getModel("dataModel").getData()[smodel][sField] + ")";
+                                    this.getOwnerComponent().getModel("dataModel").getData()[smodel][skey] = svalue;
                                 }
                             }
                         }
                     }
-                    else {
-                        if (this.getOwnerComponent().getModel("dataModel").getData()[smodel] !== undefined
-                            && this.getOwnerComponent().getModel("dataModel").getData()[smodel][skeyDesc] !== undefined) {
-                            if (this.getOwnerComponent().getModel("dataModel").getData()[smodel][skeyDesc] !== "") {
-                                svalue = this.getOwnerComponent().getModel("dataModel").getData()[smodel][skeyDesc] + "(" + this.getOwnerComponent().getModel("dataModel").getData()[smodel][sField] + ")";
-                                this.getOwnerComponent().getModel("dataModel").getData()[smodel][skey] = svalue;
-                            }
-                        }
-                    }
-                }
-            })
-            resolve(this.getOwnerComponent().getModel("dataModel").getData());
+                })
+                resolve(this.getOwnerComponent().getModel("dataModel").getData());
             })
         },
         onReadOData: function (sPath, oFiltersp, f4flag, oFiltersp1, sdec) {
@@ -911,7 +911,7 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
 
         onPostRequest: function (saction, svalidate, stype) {
             //no changes detected validation begin
-            
+
             var oCurrentData = this.getView().getModel("dataModel").getData();
             var oCopyData = this.getView().getModel("dataCpy").getData();
             var bflag = true;
@@ -924,7 +924,7 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
             // } 
 
             if (svalidate !== "V") {
-                if ((JSON.stringify(oCurrentData.VendorCreate) === JSON.stringify(oCopyData.VendorCreate))  &&
+                if ((JSON.stringify(oCurrentData.VendorCreate) === JSON.stringify(oCopyData.VendorCreate)) &&
                     (JSON.stringify(oCurrentData.TaxNumbersData) === JSON.stringify(oCopyData.TaxNumbersData)) &&
                     (JSON.stringify(oCurrentData.BankData) === JSON.stringify(oCopyData.BankData)) &&
                     (JSON.stringify(oCurrentData.Certificates) === JSON.stringify(oCopyData.Certificates)) &&
@@ -936,288 +936,430 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
                     sap.m.MessageBox.warning("No data changed. No save required.");
                     return;
                 }
-            } 
-
-            if(bflag) {
-
-            //no changes detected validation end
-            var oLocalModel = this.getView().getModel("dataModel");
-            var sreno = oLocalModel.getData().VendorCreate.RequestNumber;
-            var oRawData = JSON.parse(JSON.stringify(oLocalModel.getData()));
-            var oPayload = oRawData.VendorCreate;
-            var oporg = [];
-            oporg.push(oRawData.PurchaseOrgData);
-
-
-            oPayload.CompanyCode = oRawData.CompanyCodeData;
-            oPayload.BankDetails = oRawData.BankData;
-            oPayload.PurchaseOrg = oporg;
-            oPayload.IdentficationNumbers = oRawData.IdentifiNumbers;
-            oPayload.TaxNumbers = oRawData.TaxNumbersData;
-            oPayload.Certicates = oRawData.Certificates;
-            oPayload.ContactDetails = oRawData.ContactPerson;
-
-            oPayload.ContactDetails.forEach((r, idbx) => {
-                if (r.ValidTo !== undefined && r.ValidTo.indexOf("-") !== -1) {
-                    r.ValidTo = r.ValidTo.replace(/-/g, "");
-                }
-            })
-
-            //begin bank data from contacts
-            oRawData.ContactBankData.forEach((r, idbx) => {
-                r.Type = "C";
-                if (r.BankCountry !== '' && r.BankKey != "") {
-                    oPayload.BankDetails.push(r);
-                }
-            })
-            // oPayload.BankDetails.concat(oRawData.ContactBankData);
-            //begin bank data from contacts
-
-            oPayload.BankDetails.forEach((r, idbx) => {
-               // r.BankId = idbx.toString();
-                if (r.Indicator === false) {
-                    r.Indicator = "";
-                } else if (r.Indicator === true) {
-                    r.Indicator = "X";
-                }
-            })
-
-            oPayload.PurchaseOrg.forEach(r => {
-                if (r.Indicator === false) {
-                    r.Indicator = "";
-                } else if (r.Indicator === true) {
-                    r.Indicator = "X";
-                }
-            })
-
-            oPayload.Certicates.forEach(r => {
-                if (r.MainCert === false) {
-                    r.MainCert = "";
-                } else if (r.MainCert === true) {
-                    r.MainCert = "X";
-                }
-
-                if (r.CreditValidTo !== undefined && r.CreditValidTo.indexOf("-") !== -1) {
-                    r.CreditValidTo = r.CreditValidTo.replace(/-/g, "");
-                }
-            })
-
-            oPayload.IdentficationNumbers.forEach(r => {
-                if (r.EntryDate === null) {
-                    r.EntryDate = "";
-                }
-                if (r.ValidTo === null) {
-                    r.ValidTo = "";
-                }
-            })
-
-            oPayload.Certicates.forEach(r => {
-                if (r.CreditValidFrom === null) {
-                    r.CreditValidFrom = "";
-                }
-                if (r.CreditValidTo === null) {
-                    r.CreditValidTo = "";
-                }
-                if (r.DateOfIssue === null) {
-                    r.DateOfIssue = "";
-                }
-                if (r.Date1 === null) {
-                    r.Date1 = "";
-                }
-                if (r.Date2 === null) {
-                    r.Date2 = "";
-                }
-            })
-
-
-            var oarrc = [];
-            oarrc.push(oPayload.CompanyCode);
-            oPayload.CompanyCode = oarrc;
-
-            //BEGIN of remove the description SAUDI(SA) to SA
-            var aF4Fields = Object.keys(this.oF4Mapping);
-            aF4Fields.forEach(function (sField) {
-                if (typeof oPayload[sField] === "string" && oPayload[sField] && oPayload[sField].indexOf("(") !== -1) {
-                    oPayload[sField] = this._extractKey(oPayload[sField]);
-                }
-            }.bind(this));
-
-            Object.keys(oPayload.CompanyCode[0]).forEach(function (sField) {
-                if (typeof oPayload.CompanyCode[0][sField] === "string"
-                     && oPayload.CompanyCode[0][sField] && oPayload.CompanyCode[0][sField].indexOf("(") !== -1 ) {
-                    oPayload.CompanyCode[0][sField] = this._extractKey(oPayload.CompanyCode[0][sField]);
-                }
-            }.bind(this));
-
-            Object.keys(oPayload.PurchaseOrg[0]).forEach(function (sField) {
-                if (typeof oPayload.PurchaseOrg[0][sField] === "string" && oPayload.PurchaseOrg[0][sField] 
-                    && oPayload.PurchaseOrg[0][sField].indexOf("(") !== -1) {
-                    oPayload.PurchaseOrg[0][sField] = this._extractKey(oPayload.PurchaseOrg[0][sField]);
-                }
-            }.bind(this));
-
-            ["BankDetails", "IdentficationNumbers", "TaxNumbers", "Certicates", "ContactDetails"].forEach(function (sTableKey) {
-                if (Array.isArray(oPayload[sTableKey])) {
-                    oPayload[sTableKey].forEach(function (oRow) {
-                        aF4Fields.forEach(function (sField) {
-                            if (typeof oRow[sField] === "string" && oRow[sField] 
-                                && oRow[sField].indexOf("(") !== -1) {
-                                oRow[sField] = this._extractKey(oRow[sField]);
-                            }
-                        }.bind(this));
-                    }.bind(this));
-                }
-            }.bind(this));
-
-            if (oPayload.Vendor === "") {
-                oPayload.Vendor = this.getView().getModel("dataModel").getData().VendorCreate.Vendor;
-            }
-            oPayload.TitleKey = this._extractKey(oPayload.TitleKey);
-            //END 
-            oPayload.SaveAction = saction;
-
-            if (stype === "CR") {//Create New
-                // if (oPayload.RequestNumber !== "") {
-                //     oPayload.Action = "C";
-                // } else {
-                //     oPayload.Action = "I";
-                // }
-                oPayload.Action = "I";
             }
 
-            if (stype === "CH") {//Change
-                oPayload.Action = "C";
-            }
-            if (stype === "EX") {//Change
-                oPayload.Action = "E";
-            }
+            if (bflag) {
 
-            this.saction = saction;
-            if (svalidate !== "" && svalidate === 'V') {
-                oPayload.SaveAction = "V";
-                this.saction = "V";
-            }
-            oPayload.Attachments = [];
+                //no changes detected validation end
+                var oLocalModel = this.getView().getModel("dataModel");
+                var sreno = oLocalModel.getData().VendorCreate.RequestNumber;
+                var oRawData = JSON.parse(JSON.stringify(oLocalModel.getData()));
+                var oPayload = oRawData.VendorCreate;
+                var oporg = [];
+                oporg.push(oRawData.PurchaseOrgData);
 
-            if (this.getOwnerComponent().getModel("LocalModel").getData().RequestType === "CH" ||
-                this.getOwnerComponent().getModel("LocalModel").getData().RequestType === "EX") {
-                if (this.getView().getModel("HeaderCpy").getData().BankDataEnable === false) {
-                    delete oPayload.BankDetails;
-                }
-                if (this.getView().getModel("HeaderCpy").getData().PurchaseOrgDataEnable === false) {
-                    delete oPayload.PurchaseOrg;
-                }
-                if (this.getView().getModel("HeaderCpy").getData().IdentifiNumbersEnable === false) {
-                    delete oPayload.IdentficationNumbers;
-                }
-                if (this.getView().getModel("HeaderCpy").getData().TaxNumbersDataEnable === false) {
-                    delete oPayload.TaxNumbers;
-                }
-                if (this.getView().getModel("HeaderCpy").getData().CertificatesEnable === false) {
-                    delete oPayload.Certicates;
-                }
-                if (this.getView().getModel("HeaderCpy").getData().ContactDetailsEnable === false) {
-                    delete oPayload.ContactDetails;
-                }
 
-                // if (this.getView().getModel("HeaderCpy").getData().VendorCreateEnable === false) {
-                //     Object.keys(oPayload).forEach(r => {
-                //         if (Array.isArray(oPayload[r]) === false) {
-                //             if (r !== "RequestNumber"
-                //                 && r !== "SaveAction"
-                //                 && r !== "Action"
-                //                 && r !== "Vendor") {
-                //                 oPayload[r] = "";
-                //             }
-                //         }
-                //     })
-                // }
-                delete oPayload.__metadata;
-                delete oPayload.ValidateData;
-            }
+                oPayload.CompanyCode = oRawData.CompanyCodeData;
+                oPayload.BankDetails = oRawData.BankData;
+                oPayload.PurchaseOrg = oporg;
+                oPayload.IdentficationNumbers = oRawData.IdentifiNumbers;
+                oPayload.TaxNumbers = oRawData.TaxNumbersData;
+                oPayload.Certicates = oRawData.Certificates;
+                oPayload.ContactDetails = oRawData.ContactPerson;
 
-            if (oPayload.CompanyCode[0].ChkDoubleInv === true) {
-                oPayload.CompanyCode[0].ChkDoubleInv = "X";
-            } else {
-                oPayload.CompanyCode[0].ChkDoubleInv = "";
-            }
-            if (oPayload.CompanyCode[0].ClrgWithVend === true) {
-                oPayload.CompanyCode[0].ClrgWithVend = "X";
-            } else {
-                oPayload.CompanyCode[0].ClrgWithVend = "";
-            }
-
-            // if(oPayload.RequestNumber === "" && this.getOwnerComponent().getModel("LocalModel").getData().RequestNumber !== ""){
-            //     oPayload.RequestNumber = this.getOwnerComponent().getModel("LocalModel").getData().RequestNumber;
-            // }
-            oPayload.RequestNumber = sreno;
-            var oODataModel = this.getOwnerComponent().getModel();
-            this.getView().setBusy(true);
-            debugger;
-            oODataModel.create("/VendorCreateSet", oPayload, {
-                success: function (oData, response) {
-                    debugger;
-                    this.getView().setBusy(false);
-                    if (this.saction === 'V') {
-                        if (oData.Message !== "") {
-                            MessageBox.error(oData.Message);
-                            var oViewModel = this.getView().getModel("ui");
-                            oViewModel.setProperty("/isEditable", true);
-                            oViewModel.setProperty("/isValidated", true);
-                            oViewModel.setProperty("/isSubmit", false);
-                        } else {
-                            MessageBox.success("Validation successfull");
-                            var oViewModel = this.getView().getModel("ui");
-                            oViewModel.setProperty("/isEditable", true);
-                            oViewModel.setProperty("/isValidated", true);
-                            oViewModel.setProperty("/isSubmit", true);
-                        }
+                oPayload.ContactDetails.forEach((r, idbx) => {
+                    if (r.ValidTo !== undefined && r.ValidTo.indexOf("-") !== -1) {
+                        r.ValidTo = r.ValidTo.replace(/-/g, "");
                     }
-                    if (oData.RequestNumber !== '' && this.saction !== 'V') {
-                        var smsg = "Vendor Request ";
-                        if (this.saction === 'S') {
-                            smsg = smsg + "submitted with request no." + oData.RequestNumber;
-                        } else if (this.saction === 'D') {
-                            smsg = smsg + "saved with request no." + oData.RequestNumber;
-                        }
-                        if (this.saction === 'S' || this.saction === 'D') {
-                            var that = this;
-                            MessageBox.information(smsg, {
-                                onClose: function (oAction) {
-                                    if (oAction === MessageBox.Action.OK) {
-                                        that.onNavBack();
-                                    }
+                })
+
+                //begin bank data from contacts
+                oRawData.ContactBankData.forEach((r, idbx) => {
+                    r.Type = "C";
+                    if (r.BankCountry !== '' && r.BankKey != "") {
+                        oPayload.BankDetails.push(r);
+                    }
+                })
+                // oPayload.BankDetails.concat(oRawData.ContactBankData);
+                //begin bank data from contacts
+
+                oPayload.BankDetails.forEach((r, idbx) => {
+                    // r.BankId = idbx.toString();
+                    if (r.Indicator === false) {
+                        r.Indicator = "";
+                    } else if (r.Indicator === true) {
+                        r.Indicator = "X";
+                    }
+                })
+
+                oPayload.PurchaseOrg.forEach(r => {
+                    if (r.Indicator === false) {
+                        r.Indicator = "";
+                    } else if (r.Indicator === true) {
+                        r.Indicator = "X";
+                    }
+                })
+
+                oPayload.Certicates.forEach(r => {
+                    if (r.MainCert === false) {
+                        r.MainCert = "";
+                    } else if (r.MainCert === true) {
+                        r.MainCert = "X";
+                    }
+
+                    if (r.CreditValidTo !== undefined && r.CreditValidTo.indexOf("-") !== -1) {
+                        r.CreditValidTo = r.CreditValidTo.replace(/-/g, "");
+                    }
+                })
+
+                oPayload.IdentficationNumbers.forEach(r => {
+                    if (r.EntryDate === null) {
+                        r.EntryDate = "";
+                    }
+                    if (r.ValidTo === null) {
+                        r.ValidTo = "";
+                    }
+                })
+
+                oPayload.Certicates.forEach(r => {
+                    if (r.CreditValidFrom === null) {
+                        r.CreditValidFrom = "";
+                    }
+                    if (r.CreditValidTo === null) {
+                        r.CreditValidTo = "";
+                    }
+                    if (r.DateOfIssue === null) {
+                        r.DateOfIssue = "";
+                    }
+                    if (r.Date1 === null) {
+                        r.Date1 = "";
+                    }
+                    if (r.Date2 === null) {
+                        r.Date2 = "";
+                    }
+                })
+
+
+                var oarrc = [];
+                oarrc.push(oPayload.CompanyCode);
+                oPayload.CompanyCode = oarrc;
+
+                //BEGIN of remove the description SAUDI(SA) to SA
+                var aF4Fields = Object.keys(this.oF4Mapping);
+                aF4Fields.forEach(function (sField) {
+                    if (typeof oPayload[sField] === "string" && oPayload[sField] && oPayload[sField].indexOf("(") !== -1) {
+                        oPayload[sField] = this._extractKey(oPayload[sField]);
+                    }
+                }.bind(this));
+
+                Object.keys(oPayload.CompanyCode[0]).forEach(function (sField) {
+                    if (typeof oPayload.CompanyCode[0][sField] === "string"
+                        && oPayload.CompanyCode[0][sField] && oPayload.CompanyCode[0][sField].indexOf("(") !== -1) {
+                        oPayload.CompanyCode[0][sField] = this._extractKey(oPayload.CompanyCode[0][sField]);
+                    }
+                }.bind(this));
+
+                Object.keys(oPayload.PurchaseOrg[0]).forEach(function (sField) {
+                    if (typeof oPayload.PurchaseOrg[0][sField] === "string" && oPayload.PurchaseOrg[0][sField]
+                        && oPayload.PurchaseOrg[0][sField].indexOf("(") !== -1) {
+                        oPayload.PurchaseOrg[0][sField] = this._extractKey(oPayload.PurchaseOrg[0][sField]);
+                    }
+                }.bind(this));
+
+                ["BankDetails", "IdentficationNumbers", "TaxNumbers", "Certicates", "ContactDetails"].forEach(function (sTableKey) {
+                    if (Array.isArray(oPayload[sTableKey])) {
+                        oPayload[sTableKey].forEach(function (oRow) {
+                            aF4Fields.forEach(function (sField) {
+                                if (typeof oRow[sField] === "string" && oRow[sField]
+                                    && oRow[sField].indexOf("(") !== -1) {
+                                    oRow[sField] = this._extractKey(oRow[sField]);
                                 }
-                            });
-                        }
+                            }.bind(this));
+                        }.bind(this));
                     }
-                    // var sNewRecordNo = oData.RecordNo;
-                    // var aPendingFiles = this.getView().getModel("ui").getProperty("/pendingFiles");
+                }.bind(this));
 
-                    // if (aPendingFiles && aPendingFiles.length > 0) {
-                    //     sap.m.MessageToast.show("Request created! Uploading attachments...");
-                    //     this._uploadFilesInSequence(sNewRecordNo, aPendingFiles, 0);
+                if (oPayload.Vendor === "") {
+                    oPayload.Vendor = this.getView().getModel("dataModel").getData().VendorCreate.Vendor;
+                }
+                oPayload.TitleKey = this._extractKey(oPayload.TitleKey);
+                //END 
+                oPayload.SaveAction = saction;
+
+                if (stype === "CR") {//Create New
+                    // if (oPayload.RequestNumber !== "") {
+                    //     oPayload.Action = "C";
                     // } else {
-                    //     this.getView().setBusy(false);
-                    //     sap.m.MessageToast.show("Request successfully created!");
-                    //     this.onNavBack();
+                    //     oPayload.Action = "I";
                     // }
-                }.bind(this),
-                error: function (oError) {
-                    debugger;
-                    this.getView().setBusy(false);
-                    try {
-                        var oMsg = JSON.parse(oError.responseText);
-                        sap.m.MessageBox.error(oMsg.error.message.value);
-                    } catch (e) {
-                        sap.m.MessageBox.error("An error occurred while creating the request.");
+                    oPayload.Action = "I";
+                }
+
+                if (stype === "CH") {//Change
+                    oPayload.Action = "C";
+                }
+                if (stype === "EX") {//Change
+                    oPayload.Action = "E";
+                }
+
+                this.saction = saction;
+                if (svalidate !== "" && svalidate === 'V') {
+                    oPayload.SaveAction = "V";
+                    this.saction = "V";
+                }
+                oPayload.Attachments = [];
+
+                if (this.getOwnerComponent().getModel("LocalModel").getData().RequestType === "CH" ||
+                    this.getOwnerComponent().getModel("LocalModel").getData().RequestType === "EX") {
+                    if (this.getView().getModel("HeaderCpy").getData().BankDataEnable === false) {
+                        delete oPayload.BankDetails;
                     }
-                }.bind(this)
-            });
+                    if (this.getView().getModel("HeaderCpy").getData().PurchaseOrgDataEnable === false) {
+                        delete oPayload.PurchaseOrg;
+                    }
+                    if (this.getView().getModel("HeaderCpy").getData().IdentifiNumbersEnable === false) {
+                        delete oPayload.IdentficationNumbers;
+                    }
+                    if (this.getView().getModel("HeaderCpy").getData().TaxNumbersDataEnable === false) {
+                        delete oPayload.TaxNumbers;
+                    }
+                    if (this.getView().getModel("HeaderCpy").getData().CertificatesEnable === false) {
+                        delete oPayload.Certicates;
+                    }
+                    if (this.getView().getModel("HeaderCpy").getData().ContactDetailsEnable === false) {
+                        delete oPayload.ContactDetails;
+                    }
+
+                    // if (this.getView().getModel("HeaderCpy").getData().VendorCreateEnable === false) {
+                    //     Object.keys(oPayload).forEach(r => {
+                    //         if (Array.isArray(oPayload[r]) === false) {
+                    //             if (r !== "RequestNumber"
+                    //                 && r !== "SaveAction"
+                    //                 && r !== "Action"
+                    //                 && r !== "Vendor") {
+                    //                 oPayload[r] = "";
+                    //             }
+                    //         }
+                    //     })
+                    // }
+                    delete oPayload.__metadata;
+                    delete oPayload.ValidateData;
+                }
+
+                if (oPayload.CompanyCode[0].ChkDoubleInv === true) {
+                    oPayload.CompanyCode[0].ChkDoubleInv = "X";
+                } else {
+                    oPayload.CompanyCode[0].ChkDoubleInv = "";
+                }
+                if (oPayload.CompanyCode[0].ClrgWithVend === true) {
+                    oPayload.CompanyCode[0].ClrgWithVend = "X";
+                } else {
+                    oPayload.CompanyCode[0].ClrgWithVend = "";
+                }
+
+                // if(oPayload.RequestNumber === "" && this.getOwnerComponent().getModel("LocalModel").getData().RequestNumber !== ""){
+                //     oPayload.RequestNumber = this.getOwnerComponent().getModel("LocalModel").getData().RequestNumber;
+                // }
+                oPayload.RequestNumber = sreno;
+                var oODataModel = this.getOwnerComponent().getModel();
+                this.getView().setBusy(true);
+                debugger;
+                oODataModel.create("/VendorCreateSet", oPayload, {
+                    success: function (oData, response) {
+                        debugger;
+                        this.getView().setBusy(false);
+                        if (this.saction === 'V') {
+                            if (oData.Message !== "") {
+                                MessageBox.error(oData.Message);
+                                var oViewModel = this.getView().getModel("ui");
+                                oViewModel.setProperty("/isEditable", true);
+                                oViewModel.setProperty("/isValidated", true);
+                                oViewModel.setProperty("/isSubmit", false);
+                            } else {
+                                MessageBox.success("Validation successfull");
+                                var oViewModel = this.getView().getModel("ui");
+                                oViewModel.setProperty("/isEditable", true);
+                                oViewModel.setProperty("/isValidated", true);
+                                oViewModel.setProperty("/isSubmit", true);
+                            }
+                        }
+                        if (oData.RequestNumber !== '' && this.saction !== 'V') {
+                            var smsg = "Vendor Request ";
+                            if (this.saction === 'S') {
+                                smsg = smsg + "submitted with request no." + oData.RequestNumber;
+                            } else if (this.saction === 'D') {
+                                smsg = smsg + "saved with request no." + oData.RequestNumber;
+                            }
+                            if (this.saction === 'S' || this.saction === 'D') {
+                                var that = this;
+                                MessageBox.information(smsg, {
+                                    onClose: function (oAction) {
+                                        if (oAction === MessageBox.Action.OK) {
+                                            that.onNavBack();
+                                        }
+                                    }
+                                });
+                            }
+                        }
+                        // var sNewRecordNo = oData.RecordNo;
+                        // var aPendingFiles = this.getView().getModel("ui").getProperty("/pendingFiles");
+
+                        // if (aPendingFiles && aPendingFiles.length > 0) {
+                        //     sap.m.MessageToast.show("Request created! Uploading attachments...");
+                        //     this._uploadFilesInSequence(sNewRecordNo, aPendingFiles, 0);
+                        // } else {
+                        //     this.getView().setBusy(false);
+                        //     sap.m.MessageToast.show("Request successfully created!");
+                        //     this.onNavBack();
+                        // }
+                    }.bind(this),
+                    error: function (oError) {
+                        debugger;
+                        this.getView().setBusy(false);
+                        try {
+                            var oMsg = JSON.parse(oError.responseText);
+                            sap.m.MessageBox.error(oMsg.error.message.value);
+                        } catch (e) {
+                            sap.m.MessageBox.error("An error occurred while creating the request.");
+                        }
+                    }.bind(this)
+                });
             }
         },
 
-        onRequestNumberF4: function (oEvent) {
+        onRequestNumberF4: function () {
+            var that = this;
+            var oView = this.getView();
+            var oModel = oView.getModel();
+            var stype = this.getOwnerComponent().getModel("LocalModel").getData().RequestType;
+            // Initial Status filter
+            var oStatusFilter = new sap.ui.model.Filter(
+                "Status",
+                sap.ui.model.FilterOperator.EQ,
+                stype
+            );
+
+            // Call OData only once initially
+            this.getOwnerComponent().getModel().read("/RequestNumberF4Set", {
+                filters: [oStatusFilter],
+
+                success: function (oData) {
+
+                    var aResults = oData.results || [];
+
+                    // Local JSON model
+                    var oLocalModel = new sap.ui.model.json.JSONModel({
+                        results: aResults
+                    });
+
+                    // Create TableSelectDialog
+                    var oDialog = new sap.m.TableSelectDialog({
+                        title: "Select Request Number",
+
+                        columns: [
+                            new sap.m.Column({
+                                header: new sap.m.Label({
+                                    text: "Request Number"
+                                })
+                            }),
+                            new sap.m.Column({
+                                header: new sap.m.Label({
+                                    text: "Status"
+                                })
+                            }),
+                            new sap.m.Column({
+                                header: new sap.m.Label({
+                                    text: "Description"
+                                })
+                            })
+                        ],
+
+                        items: {
+                            path: "/results",
+                            template: new sap.m.ColumnListItem({
+                                cells: [
+                                    new sap.m.Text({
+                                        text: "{RequestNumber}"
+                                    }),
+                                    new sap.m.Text({
+                                        text: "{Status}"
+                                    }),
+                                    new sap.m.Text({
+                                        text: "{Description}"
+                                    })
+                                ]
+                            })
+                        },
+
+                        search: function (oEvent) {
+
+                            var sValue = oEvent.getParameter("value");
+
+                            var aFilters = [];
+
+                            if (sValue) {
+
+                                var oFilter1 = new sap.ui.model.Filter(
+                                    "RequestNumber",
+                                    sap.ui.model.FilterOperator.Contains,
+                                    sValue
+                                );
+
+                                var oFilter2 = new sap.ui.model.Filter(
+                                    "Status",
+                                    sap.ui.model.FilterOperator.Contains,
+                                    sValue
+                                );
+
+                                var oFilter3 = new sap.ui.model.Filter(
+                                    "Description",
+                                    sap.ui.model.FilterOperator.Contains,
+                                    sValue
+                                );
+
+                                // OR condition between columns
+                                aFilters.push(
+                                    new sap.ui.model.Filter({
+                                        filters: [
+                                            oFilter1,
+                                            oFilter2,
+                                            oFilter3
+                                        ],
+                                        and: false
+                                    })
+                                );
+                            }
+
+                            // Local filtering - no OData call
+                            var oBinding = oEvent.getSource()
+                                .getBinding("items");
+
+                            oBinding.filter(aFilters);
+                        }.bind(this),
+
+                        confirm: function (oEvent) {
+
+                            var oSelectedItem =
+                                oEvent.getParameter("selectedItem");
+
+                            if (oSelectedItem) {
+
+                                var sRequestNumber =
+                                    oSelectedItem.getCells()[0].getText();
+                                that._fetchRequestData(sRequestNumber);
+                            }
+                        }.bind(this),
+
+                        cancel: function () {
+                            oDialog.destroy();
+                        }.bind(this)
+                    });
+
+                    oDialog.setModel(oLocalModel);
+                    oView.addDependent(oDialog);
+
+                    oDialog.open();
+                },
+
+                error: function (oError) {
+                    sap.m.MessageToast.show(
+                        "Error while fetching Request Numbers"
+                    );
+                }
+            });
+        },
+
+        onRequestNumberF41: function (oEvent) {
             var oInput = oEvent.getSource();
             // This grabs your backend OData model
             var oModel = this.getOwnerComponent().getModel();
@@ -1288,7 +1430,7 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
             if (typeof vValue !== "string") {
                 return vValue;
             }
-            
+
             var aMatch = vValue.match(/\(([^()]+)\)$/);
             return aMatch ? aMatch[1].trim() : vValue.trim();
         },

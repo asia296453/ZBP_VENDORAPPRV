@@ -255,7 +255,7 @@ sap.ui.define([
                 }
 
                 
-                 if (bValid) {
+                 if (bValid && this.getView().getModel("HeaderCpy").getData().ContactDetailsEnable) {
                     for (var i = 0; i < oContactPersonModel.length; i++) {
                         if (oContactPersonModel[i].Name1 !== undefined && oContactPersonModel[i].Name1 === "") {
                             bValid = false;
@@ -282,9 +282,9 @@ sap.ui.define([
                 
 
                 if (bValid) {
-                    var oViewModel = this.getView().getModel("ui");
-                    oViewModel.setProperty("/isEditable", false);
-                    oViewModel.setProperty("/isValidated", true);
+                    // var oViewModel = this.getView().getModel("ui");
+                    // oViewModel.setProperty("/isEditable", false);
+                    // oViewModel.setProperty("/isValidated", true);
 
                     this.getView().getModel("Header").getData().VendorCreateEnable = false;
                     this.getView().getModel("Header").getData().VendorCreateGrouping = false;
