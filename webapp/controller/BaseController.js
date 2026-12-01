@@ -1047,6 +1047,10 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
                     }
                 })
 
+                oPayload.TaxNumbers.forEach(r => {
+                    r.TaxNum = r.TaxNumxl;
+                })
+
 
                 var oarrc = [];
                 oarrc.push(oPayload.CompanyCode);
@@ -1227,6 +1231,10 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
                         try {
                             var oMsg = JSON.parse(oError.responseText);
                             sap.m.MessageBox.error(oMsg.error.message.value);
+                             var oViewModel = this.getView().getModel("ui");
+                                oViewModel.setProperty("/isEditable", true);
+                                oViewModel.setProperty("/isValidated", true);
+                                oViewModel.setProperty("/isSubmit", false);
                         } catch (e) {
                             sap.m.MessageBox.error("An error occurred while creating the request.");
                         }

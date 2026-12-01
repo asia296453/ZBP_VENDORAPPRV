@@ -172,7 +172,7 @@
                             <form:content> 
 
                              <Label text="House Number" required="true" />
-                            <Input value="{dataModel>/VendorCreate/HouseNumber}" editable="{Header>/VendorCreateEnable}" maxLength="{dataModel>/VendorCreateProperty/Street/maxLength}" />
+                            <Input value="{dataModel>/VendorCreate/HouseNumber}" editable="{Header>/VendorCreateEnable}" maxLength="{dataModel>/VendorCreateProperty/HouseNumber/maxLength}" />
 
                             <Label text="Street" required="true" />
                             <Input value="{dataModel>/VendorCreate/Street}" editable="{Header>/VendorCreateEnable}" maxLength="{dataModel>/VendorCreateProperty/Street/maxLength}" />
@@ -202,7 +202,7 @@
  
 		      
                              <Label text="PO Box" required="true" />
-                            <Input value="{dataModel>/VendorCreate/PoBox}" editable="{Header>/VendorCreateEnable}" />
+                            <Input value="{dataModel>/VendorCreate/PoBox}" editable="{Header>/VendorCreateEnable}" maxLength="{dataModel>/VendorCreateProperty/PoBox/maxLength}"/>
  
             </form:content>			
         </form:SimpleForm>
@@ -363,8 +363,8 @@
                 <table:Column  >
                     <Label wrapping="true"  text="Name"/>
                     <table:template>
-                        <Input value="{dataModel>TaxNum}" editable="{Header>/TaxNumbersDataEnable}"  
-						maxLength="{dataModel>/TaxNumbersDataProperty/TaxNum/maxLength}" />
+                        <Input value="{dataModel>TaxTypeDesc}" editable="{Header>/TaxNumbersDataEnable}"  
+						maxLength="{dataModel>/TaxNumbersDataProperty/TaxTypeDesc/maxLength}" />
                     </table:template>
                 </table:Column>
 
@@ -1002,6 +1002,7 @@
                                             <Label text="PO Box" />
                                             <Input
                                                 value="{dataModel>PoBox}"
+                                                maxLength="{dataModel>/VendorCreateProperty/PoBox/maxLength}"
                                                 editable="{Header>/ContactDetailsEnable}"
                                                 enabled="{Header>/ContactDetailsEnable}"
                                             />
