@@ -608,6 +608,24 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
                                     this.getOwnerComponent().getModel("LocalModel").refresh(true);
                                 });
                             }
+                            else if(oConfig.key === 'CompanyCode'){
+                                debugger;
+                                this.getModel("dataModel").getData().CompanyCodeData.ReconAccountDesc = "";
+                                this.getModel("dataModel").getData().CompanyCodeData.ReconAccout = "";
+                                this.getModel("dataModel").getData().CompanyCodeData.SortKey = "";
+                                this.getModel("dataModel").getData().CompanyCodeData.SortKeyDesc = "";
+                                this.getModel("dataModel").getData().CompanyCodeData.PreviousAccnumber = "";
+                                this.getModel("dataModel").getData().CompanyCodeData.HeadOffice = "";
+                                this.getModel("dataModel").getData().CompanyCodeData.PlanningGroup = "";
+                                this.getModel("dataModel").getData().CompanyCodeData.PlanningGroupDesc = "";
+                                this.getModel("dataModel").getData().CompanyCodeData.PaymenttermsC = "";
+                                this.getModel("dataModel").getData().CompanyCodeData.PaymenttermsCDesc = "";
+                                this.getModel("dataModel").getData().CompanyCodeData.HouseBank = "";
+                                this.getModel("dataModel").getData().CompanyCodeData.HouseBankDesc = "";
+                                this.getModel("dataModel").getData().CompanyCodeData.PaymentMethod = "";
+                                this.getModel("dataModel").getData().CompanyCodeData.PaymentMethodDesc = "";
+                                this.getModel("dataModel").refresh(true);
+                            }
                         }
                         oEvt.getSource().destroy();
                     }.bind(this)
@@ -1359,7 +1377,7 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
             });
         },
 
-        onRequestNumberF41: function (oEvent) {
+        onRequestNumberF41: function (oEvent) {//deprecated
             var oInput = oEvent.getSource();
             // This grabs your backend OData model
             var oModel = this.getOwnerComponent().getModel();
