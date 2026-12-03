@@ -440,6 +440,23 @@ sap.ui.define([
             // } else {
             //     oInput.setValueState(sap.ui.core.ValueState.None);
             // }
+            if (this.sFieldName === "CompanyCode") {
+                this.getModel("dataModel").getData().CompanyCodeData.ReconAccountDesc = "";
+                this.getModel("dataModel").getData().CompanyCodeData.ReconAccout = "";
+                this.getModel("dataModel").getData().CompanyCodeData.SortKey = "";
+                this.getModel("dataModel").getData().CompanyCodeData.SortKeyDesc = "";
+                this.getModel("dataModel").getData().CompanyCodeData.PreviousAccnumber = "";
+                this.getModel("dataModel").getData().CompanyCodeData.HeadOffice = "";
+                this.getModel("dataModel").getData().CompanyCodeData.PlanningGroup = "";
+                this.getModel("dataModel").getData().CompanyCodeData.PlanningGroupDesc = "";
+                this.getModel("dataModel").getData().CompanyCodeData.PaymenttermsC = "";
+                this.getModel("dataModel").getData().CompanyCodeData.PaymenttermsCDesc = "";
+                this.getModel("dataModel").getData().CompanyCodeData.HouseBank = "";
+                this.getModel("dataModel").getData().CompanyCodeData.HouseBankDesc = "";
+                this.getModel("dataModel").getData().CompanyCodeData.PaymentMethod = "";
+                this.getModel("dataModel").getData().CompanyCodeData.PaymentMethodDesc = "";
+                this.getModel("dataModel").refresh(true);
+            }
         },
         onSubmitRequest: function () {
             this.onPostRequest("S", "", "CH");
