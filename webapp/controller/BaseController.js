@@ -410,6 +410,7 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
         },
 
         onValueHelpRequest: function (oEvent) {
+            var sreqtype = this.getOwnerComponent().getModel("LocalModel").getData().RequestType;
             var oInput = oEvent.getSource();
             var sBindingPath = oInput.getBindingPath("value");
             var sFieldName = sBindingPath.split("/").pop();
@@ -458,6 +459,17 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
             }
             if (oConfig.key === "RequestNumber") {
                 aInitialFilters.push(new sap.ui.model.Filter('Status', sap.ui.model.FilterOperator.EQ, 'I'));
+            }
+
+            if (oConfig.key === "CompanyCode") {
+                var ssupplierr = this.getOwnerComponent().getModel("dataModel").getData().VendorCreate.Vendor;
+                var ssreqno = this.getOwnerComponent().getModel("dataModel").getData().VendorCreate.RequestNumber;
+                if(sreqtype === 'EX' || sreqtype === 'CH')//extend supplier or change supplier
+                {
+                    if(ssupplierr !== ""){
+                        aInitialFilters.push(new sap.ui.model.Filter('Vendor', sap.ui.model.FilterOperator.EQ, ssupplierr));
+                    }
+                }
             }
 
 
@@ -609,22 +621,8 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
                                 });
                             }
                             else if(oConfig.key === 'CompanyCode'){
-                                debugger;
-                                this.getModel("dataModel").getData().CompanyCodeData.ReconAccountDesc = "";
-                                this.getModel("dataModel").getData().CompanyCodeData.ReconAccout = "";
-                                this.getModel("dataModel").getData().CompanyCodeData.SortKey = "";
-                                this.getModel("dataModel").getData().CompanyCodeData.SortKeyDesc = "";
-                                this.getModel("dataModel").getData().CompanyCodeData.PreviousAccnumber = "";
-                                this.getModel("dataModel").getData().CompanyCodeData.HeadOffice = "";
-                                this.getModel("dataModel").getData().CompanyCodeData.PlanningGroup = "";
-                                this.getModel("dataModel").getData().CompanyCodeData.PlanningGroupDesc = "";
-                                this.getModel("dataModel").getData().CompanyCodeData.PaymenttermsC = "";
-                                this.getModel("dataModel").getData().CompanyCodeData.PaymenttermsCDesc = "";
-                                this.getModel("dataModel").getData().CompanyCodeData.HouseBank = "";
-                                this.getModel("dataModel").getData().CompanyCodeData.HouseBankDesc = "";
-                                this.getModel("dataModel").getData().CompanyCodeData.PaymentMethod = "";
-                                this.getModel("dataModel").getData().CompanyCodeData.PaymentMethodDesc = "";
-                                this.getModel("dataModel").refresh(true);
+                                var sml = this.getView().getModel("dataModel").getData();
+                                this.getCompanyCodeData(sml.VendorCreate.RequestNumber,sml.CompanyCodeData.CompanyCode);
                             }
                         }
                         oEvt.getSource().destroy();
@@ -688,6 +686,80 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
             });
         },
 
+        getCompanyCodeData:function(sreq,sCompanyCode){
+            var sreq = sreq;
+            var sCompanyCode = sCompanyCode;
+            var stype = this.getOwnerComponent().getModel("LocalModel").getData().RequestType;
+
+            return new Promise((resolve, reject) => {
+                var aInitialFilters = [];
+                if(sreq !== ""){
+                    aInitialFilters.push(new sap.ui.model.Filter('RequestNumber', sap.ui.model.FilterOperator.EQ, sreq));
+                }
+                if (sCompanyCode !== "") {
+                    sCompanyCode = this._extractKey(sCompanyCode);
+                    aInitialFilters.push(new sap.ui.model.Filter('CompanyCode', sap.ui.model.FilterOperator.EQ, sCompanyCode))
+                }
+
+                this.getModel("dataModel").getData().CompanyCodeData.ReconAccountDesc = "";
+                this.getModel("dataModel").getData().CompanyCodeData.ReconAccout = "";
+                this.getModel("dataModel").getData().CompanyCodeData.SortKey = "";
+                this.getModel("dataModel").getData().CompanyCodeData.SortKeyDesc = "";
+                this.getModel("dataModel").getData().CompanyCodeData.PreviousAccnumber = "";
+                this.getModel("dataModel").getData().CompanyCodeData.HeadOffice = "";
+                this.getModel("dataModel").getData().CompanyCodeData.PlanningGroup = "";
+                this.getModel("dataModel").getData().CompanyCodeData.PlanningGroupDesc = "";
+                this.getModel("dataModel").getData().CompanyCodeData.PaymenttermsC = "";
+                this.getModel("dataModel").getData().CompanyCodeData.PaymenttermsCDesc = "";
+                this.getModel("dataModel").getData().CompanyCodeData.HouseBank = "";
+                this.getModel("dataModel").getData().CompanyCodeData.HouseBankDesc = "";
+                this.getModel("dataModel").getData().CompanyCodeData.PaymentMethod = "";
+                this.getModel("dataModel").getData().CompanyCodeData.PaymentMethodDesc = "";
+                this.getModel("dataModel").refresh(true);
+
+                if (stype === "CH" || stype === "EX") {
+                    this.onReadOData1("/CompanyCodeDataSet", aInitialFilters).then((res) => {
+                        debugger;
+                        var svl = res.results[0];
+                        if (svl.ReconAccout !== "") {
+                            this.getModel("dataModel").getData().CompanyCodeData.ReconAccout = svl.ReconAccountDesc + "(" + svl.ReconAccout + ")";
+                            this.getModel("dataModel").getData().CompanyCodeData.ReconAccountDesc = svl.ReconAccountDesc;
+                        }
+                        if (svl.SortKey !== "") {
+                            this.getModel("dataModel").getData().CompanyCodeData.SortKey = svl.SortKeyDesc + "(" + svl.SortKey + ")";
+                            this.getModel("dataModel").getData().CompanyCodeData.SortKeyDesc = svl.SortKeyDesc;
+                        }
+
+                        this.getModel("dataModel").getData().CompanyCodeData.PreviousAccnumber = svl.PreviousAccnumber;
+                        this.getModel("dataModel").getData().CompanyCodeData.HeadOffice = svl.HeadOffice;
+
+                        if (svl.PlanningGroup !== "") {
+                            this.getModel("dataModel").getData().CompanyCodeData.PlanningGroup = svl.PlanningGroupDesc + "(" + svl.PlanningGroup + ")";
+                            this.getModel("dataModel").getData().CompanyCodeData.PlanningGroupDesc = svl.PlanningGroupDesc;
+                        }
+
+                        if (svl.PaymenttermsC !== "") {
+                            this.getModel("dataModel").getData().CompanyCodeData.PaymenttermsC = svl.PaymenttermsCDesc + "(" + svl.PaymenttermsC + ")";
+                            this.getModel("dataModel").getData().CompanyCodeData.PaymenttermsCDesc = svl.PaymenttermsCDesc;
+                        }
+
+                        if (svl.HouseBank !== "") {
+                            this.getModel("dataModel").getData().CompanyCodeData.HouseBank = svl.HouseBankDesc + "(" + svl.HouseBank + ")";
+                            this.getModel("dataModel").getData().CompanyCodeData.HouseBankDesc = svl.HouseBankDesc;
+                        }
+
+                        if (svl.PaymentMethod !== "") {
+                            this.getModel("dataModel").getData().CompanyCodeData.PaymentMethod = svl.PaymentMethodDesc + "(" + svl.PaymentMethod + ")";
+                            this.getModel("dataModel").getData().CompanyCodeData.PaymentMethodDesc = svl.PaymentMethodDesc;
+                        }
+                        this.getModel("dataModel").refresh(true);
+                    });
+                }
+                else {
+                    resolve();
+                }
+            })
+        },
         getDescription: function (oresponse) {
             debugger;
             return new Promise((resolve, reject) => {
@@ -841,6 +913,24 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
                 })
                 resolve(this.getOwnerComponent().getModel("dataModel").getData());
             })
+        },
+
+        onReadOData1: function (sPath, oFiltersp) {
+            var sPath = sPath;
+            var oFilters = oFiltersp;
+            return new Promise(function (resolve, reject) {
+                var oModel = this.getOwnerComponent().getModel("odata1");
+                oModel.read(sPath, {
+                    filters: oFiltersp || [],
+                    success: function (oData) {
+                            resolve(oData);
+                    }.bind(this),
+                    error: function (oError) {
+                        var oMsg = JSON.parse(oError.responseText);
+                        resolve("E-" + oMsg.error.message.value);
+                    }.bind(this)
+                });
+            }.bind(this));
         },
         onReadOData: function (sPath, oFiltersp, f4flag, oFiltersp1, sdec) {
             var sPath = sPath;
