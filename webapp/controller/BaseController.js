@@ -622,7 +622,11 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
                             }
                             else if(oConfig.key === 'CompanyCode'){
                                 var sml = this.getView().getModel("dataModel").getData();
-                                this.getCompanyCodeData(sml.VendorCreate.RequestNumber,sml.CompanyCodeData.CompanyCode);
+                                var sreqno = sml.VendorCreate.RequestNumber;
+                                if(sreqno === ""){
+                                    sreqno = sml.VendorCreate.Vendor;
+                                }
+                                this.getCompanyCodeData(sreqno,sml.CompanyCodeData.CompanyCode);
                             }
                         }
                         oEvt.getSource().destroy();
