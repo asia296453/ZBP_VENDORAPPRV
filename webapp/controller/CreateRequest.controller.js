@@ -255,7 +255,7 @@ sap.ui.define([
                 }
 
                 
-                 if (bValid && this.getView().getModel("HeaderCpy").getData().ContactDetailsEnable) {
+                 if (bValid && this.getView().getModel("Header").getData().ContactDetailsEnable) {
                     for (var i = 0; i < oContactPersonModel.length; i++) {
                         if (oContactPersonModel[i].Name1 !== undefined && oContactPersonModel[i].Name1 === "") {
                             bValid = false;

@@ -774,7 +774,9 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
                 oresponse.TitleKey = "Company(0003)";
                 if (oresponse.BankDetails.results.length > 0) {
                     oresponse.BankDetails.results.forEach(r => {
-                        if (r.Indicator !== undefined && r.Indicator === "") {
+                        if (r.Indicator !== undefined && r.Indicator === "X") {
+                            r.Indicator = true;
+                        } else {
                             r.Indicator = false;
                         }
                         if (r.Type === "C") {
@@ -831,6 +833,7 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/core/routing/History", "sap
                     orr.push(this.getModel("dataModelCpy").getData().CompanyCodeData);
                     oresponse.CompanyCode.results = orr;
                 }
+
 
                 if (oresponse.IdentficationNumbers.results.length === 0) {
                     oresponse.IdentficationNumbers.results = this.getModel("dataModelCpy").getData().IdentifiNumbers;
